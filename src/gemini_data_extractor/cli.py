@@ -1,4 +1,5 @@
 from argparse import ArgumentParser, Namespace
+from rich_argparse import RichHelpFormatter
 import os
 from typing import cast
 import warnings
@@ -49,49 +50,49 @@ def _setup_argparser() -> ArgumentParser:
     argparser = ArgumentParser(
         prog="gemini-data-extractor",
         description="Extract data from files using Gemini AI models",
-    )
-    auth_group = argparser.add_mutually_exclusive_group(required=False)
-
-    auth_group.add_argument(
-        "--api-key",
-        help="API key for Gemini AI (can be provided as " + "GEMINI_API_KEY env var)",
-        required=False,
+        formatter_class=RichHelpFormatter,
     )
 
     argparser.add_argument(
-        "--path", help="Path to file to extract data from", required=True
+        "--path", help="Path to file to extract data from. Example: ~/Desktop/mydocument.pdf", required=True, type=str
     )
 
-    prompt_group = argparser.add_mutually_exclusive_group(required=False)
-
-    prompt_group.add_argument(
-        "--prompt-path", help="Path to prompt file", required=False
+    auth_group = argparser.add_argument_group(
+        "authentication", "Required: provide via argument or GEMINI_API_KEY env var"
+    )
+    auth_group.add_argument(
+        "--api-key",
+        help="Gemini API key (overrides GEMINI_API_KEY env var if both are set)",
+        type=str,
     )
 
-    prompt_group.add_argument(
-        "--prompt",
-        help="Custom prompt",
-        required=False,
+    prompt_group = argparser.add_argument_group(
+        "prompt", "Prompt source (choose one; uses built-in default if omitted)"
+    )
+    prompt_exclusive = prompt_group.add_mutually_exclusive_group()
+
+    prompt_exclusive.add_argument(
+        "--prompt-path", help="Path to a custom prompt file (extension will NOT be added). Example: ~/Desktop/prompt.md", type=str, metavar="PATH"
+    )
+    prompt_exclusive.add_argument("--prompt", help="Inline prompt text", type=str)
+    prompt_exclusive.add_argument(
+        "--slides-prompt", help="Use the built-in slides prompt", action="store_true"
     )
 
-    prompt_group.add_argument(
-        "--slides-prompt",
-        help="Use slides prompt",
-        action="store_true",
-        required=False,
+    output_group = argparser.add_argument_group(
+        "output", "Output destination (choose one; saves next to input file if omitted)"
     )
+    output_exclusive = output_group.add_mutually_exclusive_group()
 
-    output_group = argparser.add_mutually_exclusive_group(required=False)
-
-    output_group.add_argument(
-        "--output-path", help="Path to save the extracted data", required=False
+    output_exclusive.add_argument(
+        "--output",
+        help="Path to save the extracted Markdown (extension will NOT be added). Example: ~/Desktop/output.md",
+        type=str,
     )
-
-    output_group.add_argument(
+    output_exclusive.add_argument(
         "--output-stdout",
-        help="Save extracted data to stdout",
+        help="Print extracted Markdown to stdout",
         action="store_true",
-        required=False,
     )
 
     argparser.add_argument(
@@ -120,7 +121,7 @@ def main():
         file_path=file_path,
         prompt_path=prompt_path,
         prompt=args.prompt,
-        output_path=args.output_path,
+        output_path=args.output,
         output_stdout=args.output_stdout,
         verbose=verbose,
     )
