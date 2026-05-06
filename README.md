@@ -21,11 +21,11 @@ GEMINI_API_KEY=your_api_key_here
 
 ### Environment variables
 
-| Variable | Required | Default | Description |
-|---|---|---|---|
-| `GEMINI_API_KEY` | Yes | — | Gemini API key |
-| `MODEL_ID` | No | `gemini-2.5-flash-lite` | Gemini model to use |
-| `SUFFIX_FOR_OUTPUT` | No | `.content-extracted.md` | Suffix appended to the input filename when no output path is specified |
+| Variable            | Required | Default                 | Description                                                            |
+| ------------------- | -------- | ----------------------- | ---------------------------------------------------------------------- |
+| `GEMINI_API_KEY`    | Yes      | —                       | Gemini API key                                                         |
+| `MODEL_ID`          | No       | `gemini-2.5-flash-lite` | Gemini model to use                                                    |
+| `SUFFIX_FOR_OUTPUT` | No       | `.content-extracted.md` | Suffix appended to the input filename when no output path is specified |
 
 ## Usage
 
