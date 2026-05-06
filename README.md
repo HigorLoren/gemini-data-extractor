@@ -4,8 +4,9 @@ A CLI tool that extracts structured data from PDFs and images using Google's Gem
 
 ## Requirements
 
-- [UV - Python package and project manager](https://docs.astral.sh/uv/getting-started/installation/)
-- A [Gemini API key](https://aistudio.google.com/apikey)
+- Taskfile ([installation](https://taskfile.dev/#/installation))
+- UV - Python package and project manager ([installation](https://docs.astral.sh/uv/getting-started/installation/))
+- A Gemini API key ([get one here](https://aistudio.google.com/apikey))
 
 ## Installation
 
