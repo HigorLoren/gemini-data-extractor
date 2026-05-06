@@ -54,7 +54,10 @@ def _setup_argparser() -> ArgumentParser:
     )
 
     argparser.add_argument(
-        "--path", help="Path to file to extract data from. Example: ~/Desktop/mydocument.pdf", required=True, type=str
+        "--path",
+        help="Path to file to extract data from. Example: ~/Desktop/mydocument.pdf",
+        required=True,
+        type=str,
     )
 
     auth_group = argparser.add_argument_group(
@@ -72,7 +75,10 @@ def _setup_argparser() -> ArgumentParser:
     prompt_exclusive = prompt_group.add_mutually_exclusive_group()
 
     prompt_exclusive.add_argument(
-        "--prompt-path", help="Path to a custom prompt file (extension will NOT be added). Example: ~/Desktop/prompt.md", type=str, metavar="PATH"
+        "--prompt-path",
+        help="Path to a custom prompt file (extension will NOT be added). Example: ~/Desktop/prompt.md",
+        type=str,
+        metavar="PATH",
     )
     prompt_exclusive.add_argument("--prompt", help="Inline prompt text", type=str)
     prompt_exclusive.add_argument(

@@ -6,6 +6,7 @@ from gemini_data_extractor import cli
 
 # --- argparse configuration ---
 
+
 def test_path_is_required(tmp_path):
     parser = cli._setup_argparser()
     with pytest.raises(SystemExit):
@@ -25,7 +26,9 @@ def test_prompt_group_rejects_path_and_slides(tmp_path):
     f.write_text("x")
     parser = cli._setup_argparser()
     with pytest.raises(SystemExit):
-        parser.parse_args(["--path", str(f), "--prompt-path", str(f), "--slides-prompt"])
+        parser.parse_args(
+            ["--path", str(f), "--prompt-path", str(f), "--slides-prompt"]
+        )
 
 
 def test_output_group_rejects_path_and_stdout(tmp_path):
@@ -40,7 +43,9 @@ def test_parser_accepts_valid_args(tmp_path):
     f = tmp_path / "f.txt"
     f.write_text("x")
     parser = cli._setup_argparser()
-    args = parser.parse_args(["--path", str(f), "--api-key", "k", "--slides-prompt", "--output-stdout"])
+    args = parser.parse_args(
+        ["--path", str(f), "--api-key", "k", "--slides-prompt", "--output-stdout"]
+    )
     assert args.path == str(f)
     assert args.api_key == "k"
     assert args.slides_prompt is True
@@ -48,6 +53,7 @@ def test_parser_accepts_valid_args(tmp_path):
 
 
 # --- business logic ---
+
 
 def test_get_api_key_from_env(monkeypatch):
     args = Namespace(api_key=None)
