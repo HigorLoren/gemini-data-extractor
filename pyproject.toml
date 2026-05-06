@@ -10,6 +10,7 @@ dependencies = [
 ]
 
 [project.scripts]
+gemini-data-extractor = "gemini_data_extractor.cli:main"
 gde = "gemini_data_extractor.cli:main"
 
 [tool.setuptools.package-data]
