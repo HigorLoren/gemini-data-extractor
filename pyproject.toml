@@ -1,0 +1,27 @@
+[project]
+name = "gemini_data_extractor"
+version = "0.1.0"
+description = "A simple tool to extract data from PDFs and images using Google's models."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=1.3.0",
+]
+
+[project.scripts]
+gde = "gemini_data_extractor.cli:main"
+
+[tool.setuptools.package-data]
+gemini_data_extractor = ["prompts/*.md"]
+
+[dependency-groups]
+dev = [
+    "anyio>=4.13.0",
+    "pytest>=9.0.3",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.15.12",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

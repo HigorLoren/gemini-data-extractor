@@ -1,0 +1,133 @@
+version: "3"
+
+dotenv: [ .env ]
+
+vars:
+  PACKAGE: gemini_data_extractor
+  CLI: gde
+  PYTHON: python
+
+tasks:
+  default:
+    cmds:
+      - task: help
+
+  help:
+    desc: Show this help
+    cmds:
+      - cmd: task --list
+        silent: true
+
+  install:
+    desc: Install the {{.CLI}} cli tool
+    preconditions:
+      - sh: uv --version
+        msg: "uv not found. Install it from
+          https://docs.astral.sh/uv/getting-started/installation/"
+    cmds:
+      - task: _copy-env
+      - cmd: uv tool install .
+        silent: true
+      - cmd: echo "Done! The {{.CLI}} tool has been installed." ; echo "Set your
+          GEMINI_API_KEY in .env and run 'gde --help'"
+        silent: true
+
+  uninstall:
+    desc: Uninstall the {{.CLI}} cli tool
+    deps: [ clean-cache, clean-venv ]
+    cmds:
+      - cmd: uv tool uninstall {{.PACKAGE}}
+        silent: true
+      - cmd: rm .env
+        platforms: [ linux, darwin ]
+        ignore_error: true
+      - cmd: del .env
+        platforms: [ windows ]
+        ignore_error: true
+      - cmd: rm -rf .task
+        platforms: [ linux, darwin ]
+        ignore_error: true
+      - cmd: if exist .task rd /s /q .task
+        platforms: [ windows ]
+        ignore_error: true
+      - cmd: echo "Done! The {{.CLI}} tool has been uninstalled."
+        silent: true
+
+  _copy-env:
+    desc: Copy .env.example to .env if .env doesn't exist
+    internal: true
+    sources:
+      - .env.example
+    generates:
+      - .env
+    status:
+      - test -f .env
+    cmds:
+      - cmd: cp .env.example .env
+        platforms: [ linux, darwin ]
+      - cmd: copy .env.example .env
+        platforms: [ windows ]
+
+  dev:
+    desc: Create a development virtual environment
+    sources: [ pyproject.toml, uv.lock ]
+    generates:
+      - .venv/**
+    cmds:
+      - uv sync
+
+  run-local:
+    desc: Run local CLI
+    cmds:
+      - uv run {{.CLI}}
+
+  run-module:
+    desc: Run local CLI as module
+    cmds:
+      - uv run {{.PYTHON}} -m {{.PACKAGE}}.cli
+
+  test:
+    aliases: [ t ]
+    desc: Run tests with pytest
+    deps:
+      - lint
+    cmds:
+      - uv run pytest
+
+  test-watch:
+    desc: Run tests in watch mode (reruns tests on file changes)
+    cmds:
+      - uv run pytest -f
+
+  lint:
+    aliases: [ l ]
+    desc: Lint code with ruff
+    cmds:
+      - uv run ruff check .
+
+  format-code:
+    aliases: [ f ]
+    desc: Format code with ruff
+    cmds:
+      - uv run ruff format .
+
+  clean-venv:
+    desc: Delete the virtual environment folder (.venv) if it exists
+    cmds:
+      - cmd: rm -rf .venv
+        platforms: [ linux, darwin ]
+      - cmd: if exist .venv rd /s /q .venv
+        platforms: [ windows ]
+
+  clean-cache:
+    desc: Delete the cache folders (.pytest_cache, .ruff_cache, build) if they exist
+    cmds:
+      - cmd: rm -rf .pytest_cache ; rm -rf .ruff_cache ; rm -rf build ; find . -type d
+          -name "__pycache__" -exec rm -rf {} +
+        platforms: [ linux, darwin ]
+      - cmd: |
+          for /d /r . %%d in (__pycache__) do @if exist "%%d" rd /s /q "%%d"
+          if exist .pytest_cache rd /s /q .pytest_cache
+          if exist .ruff_cache rd /s /q .ruff_cache
+          if exist build rd /s /q build
+        platforms: [ windows ]
