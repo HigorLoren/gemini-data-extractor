@@ -33,7 +33,7 @@ GEMINI_API_KEY=your_api_key_here
 gde --path <file> [options]
 ```
 
-Run `gde --help` for all available options.
+Run `gde --help` for all available options or check the [CLI reference](src/gemini_data_extractor/README.md).
 
 ## Contributing
 
