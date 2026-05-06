@@ -79,12 +79,12 @@ tasks:
   run-local:
     desc: Run local CLI
     cmds:
-      - uv run {{.CLI}}
+      - uv run {{.CLI}} {{.CLI_ARGS}}
 
   run-module:
     desc: Run local CLI as module
     cmds:
-      - uv run {{.PYTHON}} -m {{.PACKAGE}}.cli
+      - uv run {{.PYTHON}} -m {{.PACKAGE}}.cli {{.CLI_ARGS}}
 
   test:
     aliases: [ t ]
